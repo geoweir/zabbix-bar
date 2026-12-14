@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -90,13 +91,11 @@ BarWidget {
     onTriggered: root.refresh()
   }
 
-  BarIconButton {
+  WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
     text: root.label
-    active: !root.healthy || root.disaster > 0 || root.high > 0
-    slotSize: Style.space(82)
     fontSize: Style.font.caption
     tooltipText: ""
     onPressed: function(buttonCode) {
@@ -121,9 +120,10 @@ BarWidget {
       spacing: Style.space(10)
 
       Text {
+        textFormat: Text.PlainText
         width: parent.width
         text: "Zabbix Problems"
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.body
         font.bold: true
@@ -132,9 +132,10 @@ BarWidget {
       }
 
       Text {
+        textFormat: Text.PlainText
         width: parent.width
         text: root.status
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         renderType: Text.NativeRendering
@@ -157,15 +158,16 @@ BarWidget {
               width: Style.space(8)
               height: Style.space(8)
               radius: width / 2
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               anchors.verticalCenter: parent.verticalCenter
             }
 
             Text {
+              textFormat: Text.PlainText
               id: nameText
               width: parent.width - countText.width - Style.space(28)
               text: modelData.name
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               renderType: Text.NativeRendering
@@ -174,10 +176,11 @@ BarWidget {
             }
 
             Text {
+              textFormat: Text.PlainText
               id: countText
               width: Style.space(44)
               text: String(modelData.value)
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -190,9 +193,10 @@ BarWidget {
       }
 
       Text {
+        textFormat: Text.PlainText
         width: parent.width
         text: root.lastUpdated ? ("Updated " + root.lastUpdated) : "Not refreshed yet"
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         renderType: Text.NativeRendering
@@ -205,10 +209,11 @@ BarWidget {
         spacing: Style.space(8)
 
         Text {
+          textFormat: Text.PlainText
           id: refreshHint
           width: parent.width - refreshButton.width - openButton.width - parent.spacing * 2
           text: "Right-click the bar item, or click refresh here."
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
           renderType: Text.NativeRendering
@@ -226,9 +231,10 @@ BarWidget {
           border.color: refreshMouse.containsMouse ? Style.hoverBorderColor : Style.normalBorderColor
 
           Text {
+            textFormat: Text.PlainText
             anchors.centerIn: parent
             text: "\uf021"
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.iconSmall
             renderType: Text.NativeRendering
@@ -253,9 +259,10 @@ BarWidget {
           border.color: openMouse.containsMouse ? Style.hoverBorderColor : Style.normalBorderColor
 
           Text {
+            textFormat: Text.PlainText
             anchors.centerIn: parent
             text: "🌐"
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
             renderType: Text.NativeRendering
